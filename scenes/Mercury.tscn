@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b2eyc421okhu2"]
+
+[ext_resource type="Shader" uid="uid://c6ytvrdcg27xs" path="res://shaders/mercury_visual.gdshader" id="1_0qa0s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bys30"]
+render_priority = 0
+shader = ExtResource("1_0qa0s")
+shader_parameter/sun_direction = Vector3(-1, 0, 0)
+shader_parameter/rock_dark = Color(0.18, 0.17, 0.16, 1)
+shader_parameter/rock_mid = Color(0.43, 0.4, 0.36, 1)
+shader_parameter/rock_light = Color(0.68, 0.63, 0.55, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6kxdw"]
+material = SubResource("ShaderMaterial_bys30")
+custom_aabb = AABB(-610, -610, -610, 1220, 1220, 1220)
+radius = 574.0
+height = 1148.0
+radial_segments = 128
+rings = 64
+
+[node name="Mercury" type="Node3D" unique_id=499197027]
+
+[node name="Mercury_Radius574_EarthScale" type="MeshInstance3D" parent="." unique_id=135331702]
+mesh = SubResource("SphereMesh_6kxdw")

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bar32uqw0xmha"]
+
+[ext_resource type="Shader" uid="uid://cq2r6h31p3ce0" path="res://shaders/planet_visual.gdshader" id="1_2bxnb"]
+[ext_resource type="Shader" uid="uid://bicrkcg2ueqvs" path="res://shaders/planet_atmosphere.gdshader" id="2_fwnyk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t4aoe"]
+render_priority = 0
+shader = ExtResource("1_2bxnb")
+shader_parameter/planet_radius = 1500.0
+shader_parameter/sea_level = 0.0
+shader_parameter/terrain_height = 120.0
+shader_parameter/sun_direction = Vector3(-1, 0, 0)
+shader_parameter/ocean_deep = Color(0.004, 0.12, 0.15, 1)
+shader_parameter/ocean_shallow = Color(0.02, 0.42, 0.47, 1)
+shader_parameter/beach_color = Color(0.83, 0.76, 0.56, 1)
+shader_parameter/grass_color = Color(0.52, 0.68, 0.2, 1)
+shader_parameter/mountain_color = Color(0.73, 0.64, 0.48, 1)
+shader_parameter/shadow_tint = Color(0.13, 0.12, 0.28, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_d37u2"]
+material = SubResource("ShaderMaterial_t4aoe")
+custom_aabb = AABB(-1630, -1630, -1630, 3260, 3260, 3260)
+radius = 1500.0
+height = 3000.0
+radial_segments = 192
+rings = 96
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4p2hs"]
+render_priority = 2
+shader = ExtResource("2_fwnyk")
+shader_parameter/sun_direction = Vector3(-1, 0, 0)
+shader_parameter/haze_color = Color(0.1, 0.68, 1, 1)
+shader_parameter/rim_color = Color(0.48, 0.83, 1, 1)
+shader_parameter/opacity = 0.34
+
+[sub_resource type="SphereMesh" id="SphereMesh_6m10s"]
+material = SubResource("ShaderMaterial_4p2hs")
+radius = 1700.0
+height = 3400.0
+radial_segments = 128
+rings = 64
+
+[node name="Earth" type="Node3D" unique_id=765377588]
+
+[node name="Earth_Radius1500" type="MeshInstance3D" parent="." unique_id=948534002]
+mesh = SubResource("SphereMesh_d37u2")
+
+[node name="Earth_Atmosphere_Radius1700" type="MeshInstance3D" parent="." unique_id=2054457744]
+mesh = SubResource("SphereMesh_6m10s")

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b388mkwuggt7s"]
+
+[ext_resource type="Shader" uid="uid://c2qicl8im20gg" path="res://shaders/venus_visual.gdshader" id="1_n1y34"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gyq7v"]
+render_priority = 0
+shader = ExtResource("1_n1y34")
+shader_parameter/sun_direction = Vector3(-1, 0, 0)
+shader_parameter/cloud_dark = Color(0.55, 0.38, 0.18, 1)
+shader_parameter/cloud_mid = Color(0.93, 0.7, 0.36, 1)
+shader_parameter/cloud_light = Color(1, 0.86, 0.55, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_k0cy4"]
+material = SubResource("ShaderMaterial_gyq7v")
+radius = 1425.0
+height = 2850.0
+radial_segments = 160
+rings = 80
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q02o4"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.68, 0.3, 0.16)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6wewn"]
+material = SubResource("StandardMaterial3D_q02o4")
+radius = 1515.0
+height = 3030.0
+radial_segments = 128
+rings = 64
+
+[node name="Venus" type="Node3D" unique_id=1980048858]
+
+[node name="Venus_Radius1425_EarthScale" type="MeshInstance3D" parent="." unique_id=1556748492]
+mesh = SubResource("SphereMesh_k0cy4")
+
+[node name="Venus_CloudHazeShell" type="MeshInstance3D" parent="." unique_id=20387244]
+mesh = SubResource("SphereMesh_6wewn")

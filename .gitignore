@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Fennara local AI guidance
+.fennara/
+
+# Demo repo should not include the local addon payload
+addons/

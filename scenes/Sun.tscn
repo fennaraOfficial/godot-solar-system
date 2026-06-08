@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b5o3dcu6yape5"]
+
+[ext_resource type="Shader" uid="uid://bdl5oc6mag34h" path="res://shaders/sun_visual.gdshader" id="1_5fsc2"]
+[ext_resource type="Shader" uid="uid://c3671a4vb5p0" path="res://shaders/sun_halo.gdshader" id="2_s0bcd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fsc2"]
+render_priority = 0
+shader = ExtResource("1_5fsc2")
+shader_parameter/core_color = Color(1, 0.83, 0.28, 1)
+shader_parameter/hot_color = Color(1, 0.36, 0.05, 1)
+shader_parameter/flare_color = Color(1, 0.95, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_s0bcd"]
+material = SubResource("ShaderMaterial_5fsc2")
+custom_aabb = AABB(-282500, -282500, -282500, 565000, 565000, 565000)
+radius = 275000.0
+height = 550000.0
+radial_segments = 160
+rings = 80
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8xvgk"]
+render_priority = 9
+shader = ExtResource("2_s0bcd")
+shader_parameter/glow_color = Color(1, 0.78, 0.36, 1)
+shader_parameter/hot_core_color = Color(1, 0.96, 0.78, 1)
+shader_parameter/glow_strength = 1.85
+shader_parameter/rim_power = 2.05
+shader_parameter/core_fill = 0.22
+shader_parameter/pulse_strength = 0.055
+shader_parameter/pulse_speed = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_77x26"]
+material = SubResource("ShaderMaterial_8xvgk")
+custom_aabb = AABB(-350000, -350000, -350000, 700000, 700000, 700000)
+radius = 340000.0
+height = 680000.0
+radial_segments = 128
+rings = 64
+
+[node name="Sun" type="Node3D" unique_id=1488261142]
+
+[node name="Sun_Radius275000_LightSource" type="MeshInstance3D" parent="." unique_id=1281608960]
+extra_cull_margin = 20000.0
+mesh = SubResource("SphereMesh_s0bcd")
+
+[node name="SolarOmniLight" type="OmniLight3D" parent="." unique_id=1148063263]
+light_color = Color(1, 0.82, 0.52, 1)
+light_energy = 18.0
+omni_range = 900000.0
+omni_attenuation = 0.22
+
+[node name="SolarCoronaGlow_Radius340000" type="MeshInstance3D" parent="." unique_id=745348198]
+cast_shadow = 0
+extra_cull_margin = 45000.0
+mesh = SubResource("SphereMesh_77x26")

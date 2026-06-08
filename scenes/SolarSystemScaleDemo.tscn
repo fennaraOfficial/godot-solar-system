@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://nhbon04g76hi"]
+
+[ext_resource type="Script" uid="uid://divxyrp24omru" path="res://scripts/SolarSystemSimulation.gd" id="1_pipj0"]
+[ext_resource type="PackedScene" uid="uid://b5o3dcu6yape5" path="res://scenes/Sun.tscn" id="1_sky75"]
+[ext_resource type="Shader" uid="uid://dfbavudcfh636" path="res://shaders/solar_system_space_sky.gdshader" id="2_6st52"]
+[ext_resource type="PackedScene" uid="uid://b2eyc421okhu2" path="res://scenes/Mercury.tscn" id="2_ynkok"]
+[ext_resource type="PackedScene" uid="uid://b388mkwuggt7s" path="res://scenes/Venus.tscn" id="3_3g6y5"]
+[ext_resource type="PackedScene" uid="uid://bar32uqw0xmha" path="res://scenes/Earth.tscn" id="4_ynkok"]
+[ext_resource type="PackedScene" uid="uid://srqd7urm2g3d" path="res://scenes/Mars.tscn" id="5_6shs3"]
+[ext_resource type="PackedScene" uid="uid://dvmvrkf6uqvfq" path="res://scenes/Jupiter.tscn" id="6_ni81m"]
+[ext_resource type="PackedScene" uid="uid://1k36kahmeywc" path="res://scenes/Saturn.tscn" id="7_pipj0"]
+[ext_resource type="PackedScene" uid="uid://dhdac7l7ud33w" path="res://scenes/Uranus.tscn" id="8_6st52"]
+[ext_resource type="PackedScene" uid="uid://ca0iijcsp0hfp" path="res://scenes/Neptune.tscn" id="9_jbb4j"]
+[ext_resource type="Script" uid="uid://qmxnwky2l0bt" path="res://scripts/SolarSystemFreeCamera.gd" id="12_6st52"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jbb4j"]
+shader = ExtResource("2_6st52")
+shader_parameter/zenith_color = Color(0.0006, 0.0012, 0.0045, 1)
+shader_parameter/horizon_color = Color(0.0025, 0.006, 0.014, 1)
+shader_parameter/star_color = Color(0.72, 0.88, 1, 1)
+shader_parameter/star_intensity = 1.35
+
+[sub_resource type="Sky" id="Sky_8ubwr"]
+sky_material = SubResource("ShaderMaterial_jbb4j")
+process_mode = 1
+radiance_size = 4
+
+[sub_resource type="Environment" id="Environment_6shs3"]
+background_mode = 2
+background_color = Color(0, 0, 0.004, 1)
+background_energy_multiplier = 0.7
+sky = SubResource("Sky_8ubwr")
+ambient_light_source = 2
+ambient_light_color = Color(0.006, 0.007, 0.012, 1)
+ambient_light_energy = 0.035
+tonemap_mode = 4
+tonemap_exposure = 0.76
+glow_enabled = true
+glow_levels/1 = 0.4
+glow_levels/2 = 0.22
+glow_bloom = 0.16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6st52"]
+bg_color = Color(0.012, 0.016, 0.026, 0.76)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.58, 0.85, 0.32)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SolarSystemScaleDemo" type="Node3D" unique_id=1894751214]
+script = ExtResource("1_pipj0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1959447986]
+environment = SubResource("Environment_6shs3")
+
+[node name="Sun_Radius275000" parent="." unique_id=1488261142 instance=ExtResource("1_sky75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -430000, 0, 0)
+
+[node name="Mercury_Radius574" parent="." unique_id=499197027 instance=ExtResource("2_ynkok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35500, 0, 0)
+
+[node name="Venus_Radius1425" parent="." unique_id=1980048858 instance=ExtResource("3_3g6y5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20000, 0, 0)
+
+[node name="Earth_Radius1500_Center" parent="." unique_id=765377588 instance=ExtResource("4_ynkok")]
+
+[node name="Mars_Radius798" parent="." unique_id=1904330531 instance=ExtResource("5_6shs3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9000, 0, 0)
+
+[node name="Jupiter_Radius16460" parent="." unique_id=423096398 instance=ExtResource("6_ni81m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63770.54, 0, 0)
+
+[node name="Saturn_Radius13710" parent="." unique_id=351842523 instance=ExtResource("7_pipj0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159290.72, 0, 0)
+
+[node name="Uranus_Radius5972" parent="." unique_id=1865617465 instance=ExtResource("8_6st52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 278254.06, 0, 0)
+
+[node name="Neptune_Radius5797" parent="." unique_id=1982805094 instance=ExtResource("9_jbb4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 416428.1, 0, 0)
+
+[node name="EarthCenteredCamera" type="Camera3D" parent="." unique_id=1637207469]
+transform = Transform3D(0.99729633, 0.01509948, -0.07191697, 0, 0.97866195, 0.20547704, 0.073484994, -0.2049215, 0.976016, 0, 40000, 190000)
+current = true
+fov = 50.0
+near = 5.0
+far = 420000.0
+script = ExtResource("12_6st52")
+
+[node name="SimulationControls" type="CanvasLayer" parent="." unique_id=1159959503]
+layer = 20
+
+[node name="Panel" type="Panel" parent="SimulationControls" unique_id=676193297]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 948.0
+offset_bottom = 74.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6st52")
+
+[node name="HBox" type="HBoxContainer" parent="SimulationControls/Panel" unique_id=151586973]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 550.0
+offset_bottom = 46.0
+theme_override_constants/separation = 8
+
+[node name="StartButton" type="Button" parent="SimulationControls/Panel/HBox" unique_id=2027536755]
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+text = "Start"
+
+[node name="PauseButton" type="Button" parent="SimulationControls/Panel/HBox" unique_id=916174810]
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+text = "Pause"
+
+[node name="SlowerButton" type="Button" parent="SimulationControls/Panel/HBox" unique_id=280130311]
+custom_minimum_size = Vector2(78, 36)
+layout_mode = 2
+text = "Slower"
+
+[node name="FasterButton" type="Button" parent="SimulationControls/Panel/HBox" unique_id=1428307390]
+custom_minimum_size = Vector2(78, 36)
+layout_mode = 2
+text = "Faster"
+
+[node name="ResetButton" type="Button" parent="SimulationControls/Panel/HBox" unique_id=854506430]
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+text = "Reset"
+
+[node name="StatusLabel" type="Label" parent="SimulationControls/Panel/HBox" unique_id=1586890615]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+text = "Paused  x1"
+vertical_alignment = 1
+
+[node name="CameraHint" type="Label" parent="SimulationControls/Panel/HBox" unique_id=1000504581]
+custom_minimum_size = Vector2(360, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.84, 0.92, 1)
+text = "Click view: fly | Esc: UI | WASD/QE | Wheel | Shift | R"
+vertical_alignment = 1

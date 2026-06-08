@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://srqd7urm2g3d"]
+
+[ext_resource type="Shader" uid="uid://d2j0dnhrk8xpx" path="res://shaders/mars_visual.gdshader" id="1_4tbsn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybrcs"]
+render_priority = 0
+shader = ExtResource("1_4tbsn")
+shader_parameter/sun_direction = Vector3(-1, 0, 0)
+shader_parameter/dark_red = Color(0.26, 0.09, 0.045, 1)
+shader_parameter/rust = Color(0.67, 0.28, 0.11, 1)
+shader_parameter/dust = Color(0.92, 0.58, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yq1vd"]
+material = SubResource("ShaderMaterial_ybrcs")
+radius = 798.0
+height = 1596.0
+radial_segments = 128
+rings = 64
+
+[node name="Mars" type="Node3D" unique_id=1904330531]
+
+[node name="Mars_Radius798_EarthScale" type="MeshInstance3D" parent="." unique_id=766938133]
+mesh = SubResource("SphereMesh_yq1vd")
